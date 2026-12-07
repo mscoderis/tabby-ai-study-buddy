@@ -1,0 +1,672 @@
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #EDE3FF;
+  color: #382354;
+}
+
+.navbar {
+  background: #D8C1FF;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #C6A6F5;
+}
+
+.navbar h2 {
+  color: #6635A5;
+  font-size: 28px;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  color: #603B91;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #A77BE8, #D5B9FF, #EBDDFF);
+  border-radius: 30px;
+  padding: 55px 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 12px 30px #BDA0E8;
+}
+
+.welcome h1 {
+  color: #39205E;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.welcome p {
+  color: #543875;
+  margin-bottom: 20px;
+}
+
+.tagline {
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.mascot {
+  font-size: 110px;
+  background: #F8F1FF;
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.start-btn {
+  display: inline-block;
+  background: #6635A5;
+  color: white;
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.features {
+  margin-top: 55px;
+}
+
+.features h2 {
+  color: #603B91;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.features > p {
+  color: #80699D;
+  margin-bottom: 25px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: #FAF7FF;
+  padding: 30px;
+  border-radius: 22px;
+  border: 2px solid #D6BDF8;
+  box-shadow: 0 8px 20px #D5C1EF;
+  text-decoration: none;
+  color: #382354;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  background: #E6D5FF;
+}
+
+.feature-card span {
+  font-size: 40px;
+}
+
+.feature-card h3 {
+  color: #7545B2;
+  margin: 12px 0;
+}
+
+.feature-card p {
+  color: #79668E;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #80699D;
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+
+/* ===== TABBY FUTURISTIC 3D EFFECTS ===== */
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, #e4d2ff 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #d9c2ff 0%, transparent 35%),
+    #EDE3FF;
+}
+
+/* Animated background glow */
+body::before {
+  content: "";
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  top: 15%;
+  right: -120px;
+  background: #b98aff;
+  filter: blur(110px);
+  opacity: .35;
+  border-radius: 50%;
+  animation: tabbyGlow 8s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  bottom: 5%;
+  left: -120px;
+  background: #d5aaff;
+  filter: blur(100px);
+  opacity: .4;
+  border-radius: 50%;
+  animation: tabbyGlow 10s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes tabbyGlow {
+  from {
+    transform: translateY(-25px) scale(.9);
+  }
+  to {
+    transform: translateY(35px) scale(1.2);
+  }
+}
+
+/* Glass navbar */
+.navbar {
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 25px rgba(112, 65, 170, .12);
+  position: relative;
+  z-index: 2;
+}
+
+/* 3D Welcome section */
+.welcome {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow:
+    0 20px 45px rgba(113, 67, 173, .22),
+    inset 0 1px 2px rgba(255,255,255,.8);
+  transform-style: preserve-3d;
+  animation: welcomeFloat 5s ease-in-out infinite;
+}
+
+.welcome::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: 15%;
+  top: -100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+@keyframes welcomeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Floating TABBY mascot */
+.mascot {
+  position: relative;
+  box-shadow:
+    0 15px 35px rgba(93, 47, 155, .2),
+    inset 0 0 25px rgba(255,255,255,.9);
+  animation: mascotFloat 3s ease-in-out infinite;
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(3deg);
+  }
+}
+
+/* 3D feature cards */
+.feature-card {
+  position: relative;
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 25px rgba(103, 61, 158, .13);
+  transition: transform .35s ease, box-shadow .35s ease;
+  backdrop-filter: blur(12px);
+}
+
+.feature-card:hover {
+  transform: perspective(900px) translateY(-12px) rotateX(5deg) rotateY(-3deg);
+  box-shadow: 0 22px 40px rgba(103, 61, 158, .25);
+}
+
+.feature-card span {
+  display: inline-block;
+  transition: transform .35s ease;
+}
+
+.feature-card:hover span {
+  transform: translateZ(25px) scale(1.15);
+}
+
+/* Glowing Start button */
+.start-btn {
+  box-shadow: 0 7px 20px rgba(102, 53, 165, .3);
+  transition: .3s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 30px rgba(102, 53, 165, .5);
+}
+
+/* Smooth page appearance */
+.dashboard {
+  animation: tabbyAppear 1s ease both;
+}
+
+@keyframes tabbyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ===== TABBY GALAXY BACKGROUND ===== */
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, #49217c 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 75%, #32135f 0%, transparent 45%),
+    linear-gradient(135deg, #09051c, #180b35 50%, #0b0825);
+}
+
+/* Tiny glowing galaxy stars */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: -1;
+  filter: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 90%, transparent),
+    radial-gradient(2px 2px at 25% 75%, #d9b5ff 90%, transparent),
+    radial-gradient(1px 1px at 40% 35%, white 90%, transparent),
+    radial-gradient(2px 2px at 55% 85%, #e8d5ff 90%, transparent),
+    radial-gradient(1px 1px at 70% 15%, white 90%, transparent),
+    radial-gradient(2px 2px at 85% 45%, #c99aff 90%, transparent),
+    radial-gradient(1px 1px at 95% 80%, white 90%, transparent),
+    radial-gradient(1px 1px at 15% 90%, white 90%, transparent);
+  background-size: 350px 350px;
+  animation: galaxyStars 12s linear infinite alternate;
+}
+
+/* Purple and violet nebula */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(55px);
+  opacity: .65;
+  background:
+    radial-gradient(ellipse at 25% 35%, #9b4dff 0%, transparent 28%),
+    radial-gradient(ellipse at 75% 65%, #6633cc 0%, transparent 30%),
+    radial-gradient(ellipse at 50% 50%, #36116e 0%, transparent 45%);
+  animation: nebulaMove 16s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyStars {
+  from { opacity: .45; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-12px); }
+}
+
+@keyframes nebulaMove {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.15) rotate(8deg); }
+}
+
+/* =================================
+   TABBY — 3D GALAXY UNIVERSE
+================================= */
+
+/* Galaxy background */
+body {
+  background:
+    linear-gradient(
+      rgba(5, 4, 20, 0.62),
+      rgba(9, 5, 30, 0.76)
+    ),
+    url("galaxy-bg.png") center center / cover fixed no-repeat !important;
+
+  background-color: #08051b;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Keep content above background effects */
+.dashboard,
+.navbar,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Futuristic glass navbar */
+.navbar {
+  background: rgba(12, 8, 35, 0.72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(190, 140, 255, 0.2);
+  box-shadow: 0 5px 30px rgba(130, 65, 255, 0.15);
+}
+
+/* Glowing welcome section */
+.welcome {
+  background: linear-gradient(
+    135deg,
+    rgba(72, 35, 125, 0.62),
+    rgba(16, 12, 48, 0.76)
+  );
+
+  border: 1px solid rgba(207, 169, 255, 0.35);
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 0 25px rgba(151, 86, 255, 0.2),
+    0 20px 50px rgba(0, 0, 0, 0.3),
+    inset 0 0 25px rgba(190, 140, 255, 0.08);
+}
+
+/* 3D TABBY mascot */
+.mascot {
+  position: relative;
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 0 15px rgba(177, 111, 255, 0.8))
+    drop-shadow(0 15px 25px rgba(0, 0, 0, 0.45));
+
+  animation: tabby3DFloat 4s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.mascot:hover {
+  transform: perspective(800px)
+    rotateY(12deg)
+    rotateX(-8deg)
+    scale(1.08);
+}
+
+@keyframes tabby3DFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(-5deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotateY(5deg);
+  }
+}
+
+/* Holographic feature cards */
+.feature-card {
+  background: rgba(24, 15, 55, 0.72);
+  border: 1px solid rgba(190, 140, 255, 0.25);
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(160, 100, 255, 0.06);
+
+  transition: all 0.4s ease;
+}
+
+.feature-card:hover {
+  transform: perspective(900px)
+    translateY(-12px)
+    rotateX(5deg)
+    rotateY(-4deg);
+
+  border-color: #c69aff;
+
+  box-shadow:
+    0 0 25px rgba(164, 105, 255, 0.35),
+    0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* Glowing buttons */
+.start-btn {
+  background: linear-gradient(135deg, #a66aff, #7136d9);
+  color: white;
+
+  box-shadow:
+    0 0 15px rgba(169, 105, 255, 0.5),
+    0 0 35px rgba(120, 65, 220, 0.25);
+
+  transition: 0.3s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 30px rgba(190, 140, 255, 0.8);
+}
+
+/* Footer visibility */
+footer {
+  background: rgba(5, 4, 20, 0.88);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(190, 140, 255, 0.25);
+
+  color: #eee4ff;
+  text-shadow: 0 0 8px rgba(180, 130, 255, 0.25);
+}
+
+/* Purple ambient glow */
+footer a,
+footer strong {
+  color: #d7b8ff;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .feature-card,
+  .welcome {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =================================
+   TABBY — WHITE NEON TEXT GLOW
+================================= */
+
+/* Main text */
+body,
+body p,
+body span,
+body li,
+body label,
+body small {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.45),
+    0 0 12px rgba(176, 115, 255, 0.55);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.65),
+    0 0 15px rgba(170, 105, 255, 0.85),
+    0 0 28px rgba(130, 65, 255, 0.45);
+}
+
+/* Navbar text */
+.navbar a,
+.navbar button {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(190, 140, 255, 0.8);
+}
+
+/* Welcome section */
+.welcome,
+.welcome * {
+  color: #ffffff !important;
+}
+
+/* Feature cards */
+.feature-card,
+.feature-card * {
+  color: #ffffff !important;
+}
+
+/* Footer and founder credits */
+footer,
+footer * {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.5),
+    0 0 14px rgba(170, 105, 255, 0.7);
+}
+
+/* Buttons */
+button,
+.start-btn {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+/* Links */
+a {
+  color: #ffffff !important;
+  text-shadow: 0 0 9px rgba(190, 140, 255, 0.8);
+}
+
+/* Input text */
+input,
+textarea,
+select {
+  color: #ffffff !important;
+  caret-color: #d7b8ff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* TABBY — SOFT GALAXY TYPOGRAPHY */
+
+/* Default text */
+body,
+p,
+span,
+li,
+label,
+small {
+  color: #E9DDFB;
+  text-shadow: none !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #D8B9FF !important;
+  text-shadow: 0 0 10px rgba(169, 135, 232, 0.18) !important;
+}
+
+/* Secondary text */
+.feature-card p,
+.welcome p,
+footer p {
+  color: #B9B2CC !important;
+}
+
+/* Navbar */
+.navbar a {
+  color: #E9DDFB !important;
+  text-shadow: none !important;
+}
+
+/* Footer */
+footer,
+footer * {
+  color: #D8C9EC !important;
+  text-shadow: none !important;
+}
+
+/* Buttons */
+button,
+.start-btn {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+
+/* Links */
+a {
+  color: #C9A7F5;
+  text-shadow: none !important;
+}

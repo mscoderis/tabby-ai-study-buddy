@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABBY - Futuristic Study Space</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --lavender: #E9DDFB;
+  --purple: #C9A7F5;
+  --violet: #A987E8;
+  --muted: #B9B2CC;
+  --glass: rgba(20, 13, 44, .78);
+  --border: rgba(190, 140, 255, .28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  padding: 25px;
+  overflow-x: hidden;
+  isolation: isolate;
+  color: var(--lavender);
+
+  background:
+    linear-gradient(
+      rgba(6, 4, 22, .76),
+      rgba(9, 5, 29, .88)
+    ),
+    url("galaxy-bg.png") center / cover fixed no-repeat;
+
+  background-color: #08051b;
+}
+
+/* ===== LIVE GALAXY BACKGROUND ===== */
+
+.space-effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nebula {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .23;
+  animation: nebulaMove 18s ease-in-out infinite alternate;
+}
+
+.nebula-one {
+  top: -230px;
+  left: -170px;
+  background: #853bff;
+}
+
+.nebula-two {
+  bottom: -250px;
+  right: -180px;
+  background: #4620a5;
+  animation-delay: -8s;
+}
+
+.nebula-three {
+  top: 40%;
+  left: 40%;
+  width: 350px;
+  height: 350px;
+  background: #a34dff;
+  opacity: .12;
+  animation-duration: 25s;
+}
+
+@keyframes nebulaMove {
+  0% { transform: translate(0,0) scale(.9); }
+  50% { transform: translate(100px,70px) scale(1.2); }
+  100% { transform: translate(-40px,120px) scale(1); }
+}
+
+/* Moving stars */
+.star-field {
+  position: absolute;
+  inset: -100%;
+  opacity: .7;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 60%, #d9b8ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 40% 80%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 20%, #c69aff 50%, transparent 100%),
+    radial-gradient(2px 2px at 55% 45%, #fff 50%, transparent 100%);
+  background-size: 230px 230px;
+  animation: starsDrift 55s linear infinite;
+}
+
+@keyframes starsDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(230px); }
+}
+
+/* Floating neon particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #d8b9ff;
+  box-shadow:
+    0 0 10px #c69aff,
+    0 0 25px #a45cff,
+    0 0 45px rgba(164,92,255,.6);
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+.p1 { width: 7px; height: 7px; top: 20%; left: 12%; }
+.p2 { width: 5px; height: 5px; top: 70%; left: 80%; animation-delay: -2s; }
+.p3 { width: 9px; height: 9px; top: 45%; left: 90%; animation-delay: -4s; }
+.p4 { width: 5px; height: 5px; top: 85%; left: 25%; animation-delay: -6s; }
+.p5 { width: 6px; height: 6px; top: 12%; left: 70%; animation-delay: -3s; }
+
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0,0); opacity: .3; }
+  50% { transform: translate(35px,-60px); opacity: 1; }
+}
+
+/* Floating glowing orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #eedaff,
+    #a45cff 35%,
+    #6420bb 65%,
+    transparent 75%
+  );
+  box-shadow:
+    0 0 20px #a45cff,
+    0 0 50px rgba(164,92,255,.6);
+  opacity: .48;
+  animation: orbFloat 10s ease-in-out infinite;
+}
+
+.orb-one {
+  width: 35px;
+  height: 35px;
+  top: 25%;
+  left: 6%;
+}
+
+.orb-two {
+  width: 20px;
+  height: 20px;
+  top: 65%;
+  right: 10%;
+  animation-delay: -3s;
+}
+
+.orb-three {
+  width: 27px;
+  height: 27px;
+  bottom: 10%;
+  left: 65%;
+  animation-delay: -6s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translate(35px,-65px); }
+}
+
+/* ===== PAGE CONTENT ===== */
+
+header,
+.tabs,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+header h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  color: #D8B9FF;
+  text-shadow:
+    0 0 12px rgba(169,135,232,.45),
+    0 0 30px rgba(130,65,255,.3);
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 10px #9563ce; }
+  to { text-shadow: 0 0 24px #bd91ff, 0 0 40px #6936b5; }
+}
+
+header p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.back {
+  display: inline-block;
+  color: var(--purple);
+  text-decoration: none;
+  margin: 15px 0 10px;
+  transition: .3s;
+}
+
+.back:hover {
+  color: white;
+  text-shadow: 0 0 12px #b78aff;
+}
+
+/* Navigation tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px auto 30px;
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, #9254e9, #6732bd);
+  color: white;
+  border: 1px solid rgba(220,190,255,.25);
+  border-radius: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s ease;
+  box-shadow: 0 0 15px rgba(146,84,233,.2);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #b17aff, #8149db);
+  box-shadow:
+    0 0 15px rgba(177,122,255,.5),
+    0 0 30px rgba(129,73,219,.25);
+  transform: translateY(-3px);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* Panels */
+.panel {
+  display: none;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 28px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.3),
+    inset 0 0 25px rgba(164,92,255,.06);
+}
+
+.panel.active {
+  display: block;
+  animation: panelAppear .5s ease both;
+}
+
+@keyframes panelAppear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: #D8B9FF;
+  margin-bottom: 15px;
+  text-shadow: 0 0 12px rgba(169,135,232,.25);
+}
+
+h3 {
+  color: #D8B9FF;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #C9C0DA;
+  line-height: 1.7;
+}
+
+/* Inputs */
+input,
+textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: rgba(9,7,24,.85);
+  border: 1px solid rgba(169,135,232,.4);
+  border-radius: 10px;
+  color: var(--lavender);
+  font: inherit;
+  transition: .3s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #B78AFF;
+  box-shadow: 0 0 12px rgba(183,138,255,.25);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9285AA;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Cards */
+.item {
+  background: rgba(37,27,62,.78);
+  border: 1px solid rgba(169,135,232,.22);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 13px;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 15px rgba(169,135,232,.04);
+}
+
+.item button {
+  margin: 10px 5px 0 0;
+  padding: 9px 13px;
+}
+
+.item input[type="radio"] {
+  accent-color: #a987e8;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: #B9A9D1;
+  margin: 45px 0 15px;
+  padding: 20px;
+  background: rgba(5,4,20,.55);
+  border-top: 1px solid rgba(190,140,255,.15);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+}
+
+/* Audio player */
+audio {
+  width: 100%;
+  margin-top: 12px;
+  filter: sepia(15%) saturate(130%);
+}
+
+/* Range slider */
+input[type="range"] {
+  accent-color: #a987e8;
+  cursor: pointer;
+}
+
+/* Mobile responsive */
+@media(max-width: 600px) {
+  body {
+    padding: 13px;
+    background-attachment: scroll;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .tabs button {
+    flex: 1 1 42%;
+  }
+
+  header {
+    padding: 20px 5px;
+  }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LIVE GALAXY BACKGROUND -->
+<div class="space-effects" aria-hidden="true">
+  <div class="nebula nebula-one"></div>
+  <div class="nebula nebula-two"></div>
+  <div class="nebula nebula-three"></div>
+
+  <div class="star-field"></div>
+
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="orb orb-three"></div>
+
+  <div class="particle p1"></div>
+  <div class="particle p2"></div>
+  <div class="particle p3"></div>
+  <div class="particle p4"></div>
+  <div class="particle p5"></div>
+</div>
+
+<header>
+  <h1>🐱 TABBY Study Space</h1>
+  <p>Your little magical companion for learning ✨</p>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<nav class="tabs">
+  <button onclick="showTab('assistant')">🤖 Assistant</button>
+  <button onclick="showTab('notes')">📝 Notes</button>
+  <button onclick="showTab('quiz')">🧠 Quiz Maker</button>
+  <button onclick="showTab('planner')">📅 Planner</button>
+  <button onclick="showTab('music')">🎧 Relaxing Music</button>
+</nav>
+
+<main>
+
+<!-- ASSISTANT -->
+<section id="assistant" class="panel active">
+  <h2>🐱 Ask TABBY</h2>
+  <p>Type a question and let TABBY help you study!</p>
+
+  <textarea id="question" placeholder="Ask me anything about your lessons..."></textarea>
+
+  <button onclick="askTabby()">Ask TABBY ✨</button>
+
+  <div id="answer" class="item">
+    Your answer will appear here.
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="panel">
+  <h2>📝 My Study Notes</h2>
+
+  <input id="noteTitle" placeholder="Note title">
+
+  <textarea id="noteContent" placeholder="Write your notes here..."></textarea>
+
+  <button onclick="saveNote()">Save Note</button>
+
+  <div id="notesList"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="panel">
+  <h2>🧠 Quiz Maker</h2>
+  <p>Enter a topic to generate a practice quiz.</p>
+
+  <input id="quizTopic" placeholder="Example: Science, History, Math">
+
+  <button onclick="makeQuiz()">Generate Quiz</button>
+
+  <div id="quizResult"></div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="panel">
+  <h2>📅 Study Planner</h2>
+
+  <input id="taskInput" placeholder="What do you need to study?">
+
+  <button onclick="addTask()">Add Task</button>
+
+  <div id="taskList"></div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="panel">
+  <h2>🎧 TABBY Relaxing Music</h2>
+  <p>Relax, focus, and enjoy your study session. 💜</p>
+
+  <div class="item">
+    <h3>🌧️ Rain Sounds</h3>
+    <p>Peaceful rainfall for deep focus.</p>
+    <button onclick="playMusic('rain')">Play Rain</button>
+  </div>
+
+  <div class="item">
+    <h3>🌊 Ocean Waves</h3>
+    <p>Relaxing waves by the shore.</p>
+    <button onclick="playMusic('ocean')">Play Ocean</button>
+  </div>
+
+  <div class="item">
+    <h3>🌲 Forest Ambience</h3>
+    <p>Calm nature sounds for studying.</p>
+    <button onclick="playMusic('forest')">Play Forest</button>
+  </div>
+
+  <div class="item">
+    <h3>🎹 Lo-fi Study Music</h3>
+    <p>Chill beats for productivity.</p>
+    <button onclick="playMusic('lofi')">Play Lo-fi</button>
+  </div>
+
+  <div class="item">
+    <p id="musicStatus">🎵 Choose your relaxing sound.</p>
+    <audio id="tabbyAudio" controls></audio>
+
+    <p>Volume</p>
+    <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.5">
+  </div>
+</section>
+
+</main>
+
+<footer>
+  ✨ Created &amp; Founded by Ms. A.L. Coderis | TABBY AI Study Buddy 💜
+</footer>
+
+<script>
+// ===== TAB NAVIGATION =====
+
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+
+  const selected = document.getElementById(id);
+  if (selected) selected.classList.add('active');
+}
+
+// ===== AI ASSISTANT =====
+
+async function askTabby() {
+  const q = document.getElementById('question').value.trim();
+  const answer = document.getElementById('answer');
+
+  if (!q) {
+    answer.textContent = 'Please type a question first! 🐱';
+    return;
+  }
+
+  answer.textContent = 'TABBY is thinking... 🐱💜';
+
+  try {
+    const response = await fetch('/ask', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ question: q })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.answer || 'Gemini connection failed.');
+    }
+
+    answer.textContent = data.answer || 'No answer received.';
+  } catch (error) {
+    console.error('TABBY ERROR:', error);
+    answer.textContent = 'ERROR: ' + error.message;
+  }
+}
+
+// ===== NOTES =====
+
+function getNotes() {
+  return JSON.parse(localStorage.getItem('tabbyNotes') || '[]');
+}
+
+function saveNote() {
+  const title = document.getElementById('noteTitle').value.trim();
+  const content = document.getElementById('noteContent').value.trim();
+
+  if (!title || !content) {
+    alert('Please enter a title and your notes!');
+    return;
+  }
+
+  const notes = getNotes();
+  notes.push({ title, content });
+
+  localStorage.setItem('tabbyNotes', JSON.stringify(notes));
+
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteContent').value = '';
+
+  renderNotes();
+}
+
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+
+  getNotes().forEach((note, index) => {
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const heading = document.createElement('h3');
+    heading.textContent = note.title;
+
+    const content = document.createElement('p');
+    content.textContent = note.content;
+
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete';
+
+    remove.onclick = () => {
+      const notes = getNotes();
+      notes.splice(index, 1);
+      localStorage.setItem('tabbyNotes', JSON.stringify(notes));
+      renderNotes();
+    };
+
+    item.append(heading, content, remove);
+    list.appendChild(item);
+  });
+}
+
+// ===== AI QUIZ MAKER =====
+
+async function makeQuiz() {
+  const topic = document.getElementById('quizTopic').value.trim();
+  const result = document.getElementById('quizResult');
+
+  if (!topic) {
+    result.textContent = 'Please enter a quiz topic first! 🐱';
+    return;
+  }
+
+  result.textContent = 'TABBY is creating your interactive quiz... 🐱💜';
+
+  const prompt = `
+Create exactly 10 multiple-choice questions about: ${topic}.
+
+Return ONLY valid JSON. Do not include markdown or code fences.
+
+Use this exact format:
+{
+  "questions": [
+    {
+      "question": "Question here",
+      "choices": {
+        "A": "Choice A",
+        "B": "Choice B",
+        "C": "Choice C",
+        "D": "Choice D"
+      },
+      "answer": "A",
+      "explanation": "Brief explanation"
+    }
+  ]
+}
+
+Requirements:
+- Exactly 10 questions.
+- Four choices per question (A, B, C, D).
+- Only one correct answer per question.
+- The answer must be A, B, C, or D.
+- Use clear, student-friendly language.
+- Include a brief explanation for every answer.
+`;
+
+  try {
+    const response = await fetch('/ask', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ question: prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.answer || 'Quiz generation failed.');
+    }
+
+    let raw = (data.answer || '').replace(/```json|```/g, '').trim();
+
+    const start = raw.indexOf('{');
+    const end = raw.lastIndexOf('}');
+
+    if (start === -1 || end === -1) {
+      throw new Error('TABBY did not return valid quiz data.');
+    }
+
+    const quiz = JSON.parse(raw.substring(start, end + 1));
+
+    if (!quiz.questions || quiz.questions.length !== 10) {
+      throw new Error('The quiz must contain exactly 10 questions.');
+    }
+
+    result.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.textContent = '🧠 TABBY Practice Quiz: ' + topic;
+    result.appendChild(heading);
+
+    const instructions = document.createElement('p');
+    instructions.textContent =
+      'Choose one answer for each question. Submit your answers to see your score and explanations.';
+    result.appendChild(instructions);
+
+    quiz.questions.forEach((q, index) => {
+      const card = document.createElement('div');
+      card.className = 'item';
+
+      const question = document.createElement('h3');
+      question.textContent = (index + 1) + '. ' + q.question;
+      card.appendChild(question);
+
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const label = document.createElement('label');
+        label.style.display = 'block';
+        label.style.margin = '12px 0';
+        label.style.cursor = 'pointer';
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'question' + index;
+        radio.value = letter;
+        radio.style.width = 'auto';
+        radio.style.marginRight = '8px';
+
+        label.appendChild(radio);
+        label.appendChild(
+          document.createTextNode(letter + '. ' + q.choices[letter])
+        );
+
+        card.appendChild(label);
+      });
+
+      result.appendChild(card);
+    });
+
+    const submit = document.createElement('button');
+    submit.textContent = 'Submit Answers';
+    submit.style.marginTop = '20px';
+    result.appendChild(submit);
+
+    submit.onclick = function() {
+      let score = 0;
+      const answers = [];
+
+      for (let i = 0; i < quiz.questions.length; i++) {
+        const selected = document.querySelector(
+          'input[name="question' + i + '"]:checked'
+        );
+
+        if (!selected) {
+          alert('Please answer all 10 questions before submitting!');
+          return;
+        }
+
+        answers.push(selected.value);
+
+        if (selected.value === quiz.questions[i].answer) {
+          score++;
+        }
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Answers Submitted';
+
+      result.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.disabled = true;
+      });
+
+      const scoreBox = document.createElement('div');
+      scoreBox.className = 'item';
+
+      const scoreHeading = document.createElement('h2');
+      scoreHeading.textContent = '🏆 Your Score: ' + score + ' / 10';
+      scoreBox.appendChild(scoreHeading);
+
+      const percentage = document.createElement('p');
+      percentage.textContent = 'Percentage: ' + score * 10 + '%';
+      scoreBox.appendChild(percentage);
+
+      result.appendChild(scoreBox);
+
+      const reviewHeading = document.createElement('h2');
+      reviewHeading.textContent = '📖 Answer Key and Explanations';
+      reviewHeading.style.marginTop = '20px';
+      result.appendChild(reviewHeading);
+
+      quiz.questions.forEach((q, index) => {
+        const review = document.createElement('div');
+        review.className = 'item';
+
+        const correct = answers[index] === q.answer;
+
+        review.textContent =
+          (index + 1) + '. ' +
+          (correct ? '✅ Correct!' : '❌ Incorrect.') +
+          '\nYour answer: ' + answers[index] +
+          '\nCorrect answer: ' + q.answer + '. ' + q.choices[q.answer] +
+          '\nExplanation: ' + q.explanation;
+
+        review.style.whiteSpace = 'pre-wrap';
+        result.appendChild(review);
+      });
+    };
+
+  } catch (error) {
+    console.error('QUIZ ERROR:', error);
+    result.textContent = 'ERROR: ' + error.message;
+  }
+}
+
+// ===== STUDY PLANNER =====
+
+function getTasks() {
+  return JSON.parse(localStorage.getItem('tabbyTasks') || '[]');
+}
+
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const task = input.value.trim();
+
+  if (!task) {
+    alert('Please enter a study task!');
+    return;
+  }
+
+  const tasks = getTasks();
+  tasks.push(task);
+
+  localStorage.setItem('tabbyTasks', JSON.stringify(tasks));
+
+  input.value = '';
+  renderTasks();
+}
+
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  list.innerHTML = '';
+
+  getTasks().forEach((task, index) => {
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const label = document.createElement('span');
+    label.textContent = '📌 ' + task;
+
+    const remove = document.createElement('button');
+    remove.textContent = 'Done / Delete';
+
+    remove.onclick = () => {
+      const tasks = getTasks();
+      tasks.splice(index, 1);
+      localStorage.setItem('tabbyTasks', JSON.stringify(tasks));
+      renderTasks();
+    };
+
+    item.append(label, remove);
+    list.appendChild(item);
+  });
+}
+
+// ===== RELAXING MUSIC =====
+
+const musicTracks = {
+  rain: {
+    title: '🌧️ Rain Sounds',
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+  },
+  ocean: {
+    title: '🌊 Ocean Waves',
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+  },
+  forest: {
+    title: '🌲 Forest Ambience',
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+  },
+  lofi: {
+    title: '🎹 Lo-fi Study Music',
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+  }
+};
+
+function playMusic(type) {
+  const track = musicTracks[type];
+  const audio = document.getElementById('tabbyAudio');
+  const status = document.getElementById('musicStatus');
+
+  if (!track) return;
+
+  audio.src = track.url;
+  audio.volume = Number(document.getElementById('musicVolume').value);
+  status.textContent = '🎵 Loading ' + track.title + '...';
+
+  audio.play()
+    .then(() => {
+      status.textContent = '💜 Now playing: ' + track.title;
+    })
+    .catch(error => {
+      status.textContent = 'Unable to play audio. Please try again.';
+      console.error('MUSIC ERROR:', error);
+    });
+}
+
+document.getElementById('musicVolume').addEventListener('input', function() {
+  document.getElementById('tabbyAudio').volume = Number(this.value);
+});
+
+// ===== INITIALIZE =====
+
+renderNotes();
+renderTasks();
+</script>
+
+</body>
+</html>

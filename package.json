@@ -1,0 +1,13 @@
+{
+  "name": "tabby-ai-study-buddy",
+  "version": "1.0.0",
+  "description": "TABBY - Your Personal AI Study Buddy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "dotenv": "^16.4.7"
+  }
+}
