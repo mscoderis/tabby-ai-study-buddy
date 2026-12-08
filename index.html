@@ -71,5 +71,18 @@
       <p>Founder &amp; Developer | Powered by Google Gemini AI 💜</p>
     </footer>
   </main>
+  <div style="text-align:center; margin-top:20px; font-size:14px; color:#888;">
+  💜 TABBY Visitors: <b id="visitorCount" style="color:#a855f7;">...</b>
+</div>
+<script>
+  fetch('https://abacus.jasoncameron.dev/hit/tabby-ai-study-buddy-visits/visits')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('visitorCount').textContent = data.value;
+    })
+    .catch(() => {
+      document.getElementById('visitorCount').textContent = '1';
+    });
+</script>
 </body>
 </html>
