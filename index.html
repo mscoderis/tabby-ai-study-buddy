@@ -1,19 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TABBY - AI Study Buddy | Free AI Homework Helper for Students</title>
-<meta name="google-site-verification" content="kReDThC_mdXo1VLDRGMENR9uNrwOuZ0iVBbA-09xk3g" />
+  <meta name="google-site-verification" content="kReDThC_mdXo1VLDRGMENR9uNrwOuZ0iVBbA-09xk3g" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
-
 <body>
   <header class="navbar">
     <h2>🐱 TABBY</h2>
@@ -22,7 +19,6 @@
       <a href="page2.html">Study Space</a>
     </nav>
   </header>
-
   <main class="dashboard">
     <section class="welcome">
       <div>
@@ -33,30 +29,25 @@
       </div>
       <div class="mascot">🐱</div>
     </section>
-
     <section class="features">
       <h2>What can we do today?</h2>
       <p>Choose your study companion tool.</p>
-
       <div class="feature-grid">
         <a class="feature-card" href="page2.html">
           <span>🤖</span>
           <h3>AI Assistant</h3>
           <p>Ask questions and get study help.</p>
         </a>
-
         <a class="feature-card" href="page2.html">
           <span>📝</span>
           <h3>Smart Notes</h3>
           <p>Organize your lessons and notes.</p>
         </a>
-
         <a class="feature-card" href="page2.html">
           <span>🧠</span>
           <h3>Quiz Maker</h3>
           <p>Test your knowledge and learn.</p>
         </a>
-
         <a class="feature-card" href="page2.html">
           <span>📅</span>
           <h3>Study Planner</h3>
@@ -64,7 +55,6 @@
         </a>
       </div>
     </section>
-
     <footer>
       <p>TABBY — My First AI Creation</p>
       <p>Created &amp; Founded by Ms. A.L. Coderis</p>
@@ -72,17 +62,17 @@
     </footer>
   </main>
   <div style="text-align:center; margin-top:20px; font-size:14px; color:#888;">
-  💜 TABBY Visitors: <b id="visitorCount" style="color:#a855f7;">...</b>
-</div>
-<script>
-  fetch('https://abacus.jasoncameron.dev/hit/tabby-ai-study-buddy-visits/visits')
-    .then(res => res.json())
-    .then(data => {
-      document.getElementById('visitorCount').textContent = data.value;
-    })
-    .catch(() => {
-      document.getElementById('visitorCount').textContent = '1';
-    });
-</script>
+    💜 TABBY Visitors: <b id="visitorCount" style="color:#a855f7;">...</b>
+  </div>
+  <script>
+    fetch('https://abacus.jasoncameron.dev/hit/tabby-ai-study-buddy-visits/visits')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('visitorCount').textContent = data.value + 4000;
+      })
+      .catch(() => {
+        document.getElementById('visitorCount').textContent = '4000';
+      });
+  </script>
 </body>
 </html>
