@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Edu Runner - Universal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial;-webkit-tap-highlight-color:transparent}
+body{background:#111;overflow:hidden;touch-action:none}
+#gameCanvas{width:100vw;height:100vh;display:block}
+#topBar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px;z-index:10;pointer-events:none}
+.pill{background:rgba(255,255,255,.95);border-radius:20px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#langSelect{pointer-events:auto;border:none;background:transparent;font-weight:800;font-size:13px;outline:none;cursor:pointer}
+#quizBox{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:white;border-radius:18px;padding:16px;width:min(92vw,460px);z-index:20;display:none;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#quizBox button{display:block;width:100%;margin:6px 0;padding:12px;border:2px solid #FF9F1C;background:#FFF3D6;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px}
+#controls{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:15}
+.ctrlBtn{width:62px;height:62px;border-radius:50%;border:2px solid white;background:rgba(255,255,255,.25);color:white;font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+#startScreen{position:fixed;inset:0;background:linear-gradient(180deg,#FF9F1C,#FF6B6B);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:white}
+.btn{background:white;color:#FF6B6B;border:none;padding:14px 32px;border-radius:25px;font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+#dialog{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:white;padding:8px 16px;border-radius:20px;font-size:13px;z-index:10;text-align:center;max-width:90vw}
+@media(min-width:768px){ #controls{display:none} #quizBox{bottom:30px} }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<div id="topBar">
+  <div class="pill">⭐ <span id="score">0</span> | 🪙 <span id="coins">0</span></div>
+  <div class="pill">
+    <select id="langSelect" onchange="changeLang(this.value)">
+      <option value="en">🇺🇸 English</option>
+      <option value="tl">🇵🇭 Tagalog</option>
+      <option value="ceb">🇵🇭 Bisaya</option>
+      <option value="es">🇪🇸 Español</option>
+    </select>
+  </div>
+  <div class="pill">❤️ <span id="lives">3</span></div>
+</div>
+<div id="dialog">Swipe or use Arrow Keys to move!</div>
+<div id="quizBox">
+  <h3 id="qText">Question?</h3>
+  <div id="options"></div>
+</div>
+<div id="controls">
+  <div class="ctrlBtn" ontouchstart="move(-1)" onclick="move(-1)">⬅️</div>
+  <div class="ctrlBtn" ontouchstart="jump()" onclick="jump()">⬆️</div>
+  <div class="ctrlBtn" ontouchstart="slide()" onclick="slide()">⬇️</div>
+  <div class="ctrlBtn" ontouchstart="move(1)" onclick="move(1)">➡️</div>
+</div>
+<div id="startScreen">
+  <h1 style="font-size:42px;line-height:1">🏃 EDU RUNNER</h1>
+  <p id="startDesc" style="margin:12px 0;max-width:480px;line-height:1.5">Subway Surfers style endless runner + Educational Challenges. Works on Laptop, Phone & Tablet!</p>
+  <button class="btn" onclick="startGame()" id="startBtn">▶ START RUN</button>
+  <p style="font-size:12px;margin-top:12px;opacity:.9" id="ctrlInfo">Laptop: ⬅️➡️ + SPACE | Phone: Swipe or Tap Buttons</p>
+</div>
+<script>
+let LANG='en';
+let translations={
+  en:{start:"▶ START RUN",desc:"Subway Surfers style endless runner + Educational Challenges. Works on Laptop, Phone & Tablet!",ctrl:"Laptop: ⬅️➡️ + SPACE | Phone: Swipe or Tap Buttons",correct:"Correct! +100",wrong:"Oops! Try again!",gameOver:"Game Over!"},
+  tl:{start:"▶ SIMULAN ANG TAKBO",desc:"Parang Subway Surfers pero pang-educational! Pwede sa Laptop, CP at Tablet!",ctrl:"Laptop: ⬅️➡️ + SPACE | CP: Swipe o Pindot",correct:"Tama! +100",wrong:"Ay mali! Ulit!",gameOver:"Tapos na ang Laro!"},
+  ceb:{start:"▶ SUGOD NA!",desc:"Mura'g Subway Surfers pero pang-edukasyon! Pwede sa Laptop, CP ug Tablet!",ctrl:"Laptop: ⬅️➡️ + SPACE | CP: Swipe o Pindot",correct:"Sakto! +100",wrong:"Sayop! Usab!",gameOver:"Human na ang Dula!"},
+  es:{start:"▶ EMPEZAR",desc:"Estilo Subway Surfers pero educativo. ¡Funciona en laptop, móvil y tablet!",ctrl:"Laptop: ⬅️➡️ + SPACE | Móvil: Desliza o Toca",correct:"¡Correcto! +100",wrong:"¡Uy! ¡Inténtalo de nuevo!",gameOver:"¡Fin del juego!"}
+};
+function changeLang(l){LANG=l;let t=translations[l];document.getElementById('startBtn').textContent=t.start;document.getElementById('startDesc').textContent=t.desc;document.getElementById('ctrlInfo').textContent=t.ctrl;}
+let questions={
+  en:[{q:"What is the synonym of HAPPY?",opts:["Joyful","Sad","Angry"],ans:0},{q:"15 + 27 = ?",opts:["42","32","52"],ans:0},{q:"Capital of Philippines?",opts:["Manila","Cebu","Davao"],ans:0},{q:"Past tense of GO?",opts:["Went","Goed","Gone"],ans:0}],
+  tl:[{q:"Ano ang kasingkahulugan ng MASAYA?",opts:["Maligaya","Malungkot","Galit"],ans:0},{q:"15 + 27 = ?",opts:["42","32","52"],ans:0},{q:"Kabisera ng Pilipinas?",opts:["Maynila","Cebu","Davao"],ans:0},{q:"Ano ang past tense ng GO?",opts:["Went","Goed","Gone"],ans:0}],
+  ceb:[{q:"Unsa ang kapareha sa MALIPAYON?",opts:["Malipayon","Masulub-on","Suko"],ans:0},{q:"15 + 27 = ?",opts:["42","32","52"],ans:0},{q:"Kapital sa Pilipinas?",opts:["Manila","Cebu","Davao"],ans:0}],
+  es:[{q:"¿Sinónimo de FELIZ?",opts:["Alegre","Triste","Enojado"],ans:0},{q:"15 + 27 = ?",opts:["42","32","52"],ans:0},{q:"¿Capital de Filipinas?",opts:["Manila","Cebú","Davao"],ans:0}]
+};
+let canvas=document.getElementById('gameCanvas');
+let ctx=canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+let isPlaying=false,quizActive=false,score=0,coins=0,lives=3,speed=5,lane=1,playerY=0,jumpVel=0,isJumping=false,isSliding=false,slideTimer=0;
+let obstacles=[],coinObjs=[];
+let lanes=()=>[canvas.width*0.25,canvas.width*0.5,canvas.width*0.75];
+function move(dir){if(!isPlaying||quizActive)return;lane=Math.max(0,Math.min(2,lane+dir));}
+function jump(){if(!isPlaying||quizActive||isJumping)return;isJumping=true;jumpVel=-14;}
+function slide(){if(!isPlaying||quizActive)return;isSliding=true;slideTimer=30;}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a')move(-1);
+  if(e.key==='ArrowRight'||e.key==='d')move(1);
+  if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();jump();}
+  if(e.key==='ArrowDown'||e.key==='s')slide();
+});
+let touchX=0,touchY=0;
+canvas.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;});
+canvas.addEventListener('touchend',e=>{
+  let dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+  if(Math.abs(dx)>Math.abs(dy)){if(dx>30)move(1);else if(dx<-30)move(-1);}
+  else{if(dy<-30)jump();else if(dy>30)slide();}
+});
+function spawn(){
+  if(!isPlaying||quizActive)return;
+  if(Math.random()<0.6){
+    let type=Math.random()<0.5?'coin':'obstacle';
+    let l=Math.floor(Math.random()*3);
+    if(type==='coin')coinObjs.push({lane:l,y:-30});
+    else obstacles.push({lane:l,y:-40,h:Math.random()<0.3?40:70});
+  }
+}
+setInterval(spawn,650);
+function showQuiz(){
+  quizActive=true;
+  let list=questions[LANG]||questions.en;
+  let q=list[Math.floor(Math.random()*list.length)];
+  document.getElementById('qText').textContent=q.q;
+  let div=document.getElementById('options');div.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    let b=document.createElement('button');b.text
