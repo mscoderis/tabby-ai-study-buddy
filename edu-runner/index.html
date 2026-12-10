@@ -1,43 +1,54 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TABBY GALAXY RUNNER</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{overflow:hidden}canvas{width:100vw;height:100vh;display:block}#top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px;z-index:20}.pill{background:#fff;border-radius:20px;padding:7px 12px;font-weight:800;font-size:14px}#q{position:fixed;top:55px;left:50%;transform:translateX(-50%);background:#7C3AED;color:#fff;padding:11px 14px;border-radius:16px;font-weight:800;text-align:center;z-index:20;width:92vw;max-width:520px;display:none;border:2px solid #FDE68A}#ctrl{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:20}.b{width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.3);font-size:24px;display:flex;align-items:center;justify-content:center}#s{position:fixed;inset:0;background:#0F0C29;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff}.btn{background:#EC4899;color:#fff;border:2px solid #fff;padding:14px 32px;border-radius:30px;font-size:19px;font-weight:800;margin-top:14px;cursor:pointer}</style></head><body>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TABBY 3D GALAXY RUNNER</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{overflow:hidden}canvas{width:100vw;height:100vh;display:block}#top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px;z-index:20}.pill{background:#fff;border-radius:20px;padding:7px 12px;font-weight:800;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.4)}#q{position:fixed;top:55px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;padding:12px 14px;border-radius:18px;font-weight:800;text-align:center;z-index:20;width:92vw;max-width:520px;display:none;border:2px solid #FDE68A;box-shadow:0 0 20px rgba(236,72,153,.7)}#ctrl{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:20}.b{width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.35);font-size:24px;display:flex;align-items:center;justify-content:center}#s{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#302B63,#0F0C29);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff}.btn{background:linear-gradient(90deg,#A855F7,#EC4899);color:#fff;border:2px solid #fff;padding:14px 32px;border-radius:30px;font-size:19px;font-weight:800;margin-top:14px;cursor:pointer;box-shadow:0 0 20px rgba(236,72,153,.6)}</style></head><body>
 <canvas id="cv"></canvas>
-<div id="top"><div class="pill">⭐ <span id="sc">0</span> | 🪙 <span id="co">0</span></div><div class="pill">❤️ <span id="lv">3</span></div></div>
-<div id="q"><div id="qt" style="font-size:17px"></div><div style="font-size:12px">✨ Takbo si TABBY sa TAMANG SAGOT! ✨</div></div>
+<div id="top"><div class="pill">⭐ <span id="sc">0</span> | 🪙 <span id="co">0</span></div><div class="pill">🌌 3D GALAXY</div><div class="pill">❤️ <span id="lv">3</span></div></div>
+<div id="q"><div id="qt" style="font-size:18px"></div><div style="font-size:12px">✨ Takbo si 3D TABBY sa TAMANG SAGOT! ✨</div></div>
 <div id="ctrl"><div class="b" onclick="mv(-1)">⬅️</div><div class="b" onclick="jp()">⬆️</div><div class="b" onclick="sl()">⬇️</div><div class="b" onclick="mv(1)">➡️</div></div>
-<div id="s"><div style="font-size:80px">🐱‍🚀</div><h1>TABBY GALAXY<br>RUNNER</h1><p style="margin:10px 0;opacity:.9">🌌 Galaxy Street • Buhay na City sa Space! • Hulihin ang tamang sagot!</p><button class="btn" onclick="st()">▶ START GALAXY RUN! 🚀</button><a href="../index.html" style="color:#fff;margin-top:14px">← Back to TABBY Home</a></div>
+<div id="s"><div style="font-size:110px;filter:drop-shadow(0 10px 20px rgba(236,72,153,.7))">🐱‍🚀</div><h1 style="font-size:40px;line-height:1.1">TABBY 3D<br>GALAXY RUNNER</h1><p style="margin:10px 0;opacity:.9">Parang Talking Tom • Pero Galaxy • Si Tabby malaki na at nasa harap mo!</p><button class="btn" onclick="st()">▶ START 3D RUN! 🚀</button><a href="../index.html" style="color:#fff;margin-top:14px">← Back to TABBY Home</a></div>
 <script>
 let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
-let Q=[{q:"15 + 27 = ?",o:["42","32","52"],a:0},{q:"Synonym of HAPPY?",o:["Joyful","Sad","Angry"],a:0},{q:"Capital of Philippines?",o:["Manila","Cebu","Davao"],a:0},{q:"5 x 6 = ?",o:["30","25","35"],a:0},{q:"Past tense of GO?",o:["Went","Goed","Gone"],a:0}];
-let play=false,score=0,coins=0,lives=3,lane=1,py=0,jv=0,jump=false,slide=false,timer=0,obs=[],cns=[],cur=null,gy=-200,frame=0,stars=[],planets=[];
-for(let i=0;i<100;i++)stars.push({x:Math.random()*2000,y:Math.random()*700,r:Math.random()*2+0.5});
-for(let i=0;i<5;i++)planets.push({x:i*350,c:["#FF6B6B","#F59E0B","#8B5CF6","#06B6D4","#EC4899"][i],sz:50+Math.random()*30,name:["MARS","JUPITER","SATURN","VENUS","TABBY PLANET"][i]});
-let lanes=()=>[innerWidth*.25,innerWidth*.5,innerWidth*.75];
+let Q=[{q:"15 + 27 = ?",o:["42","32","52"],a:0},{q:"Synonym of HAPPY?",o:["Joyful","Sad","Angry"],a:0},{q:"Capital of Philippines?",o:["Manila","Cebu","Davao"],a:0},{q:"5 x 6 = ?",o:["30","25","35"],a:0}];
+let play=false,score=0,coins=0,lives=3,lane=1,py=0,jv=0,jump=false,slide=false,timer=0,obs=[],cns=[],cur=null,gy=0,frame=0,stars=[],builds=[];
+for(let i=0;i<90;i++)stars.push({x:Math.random()*2000,y:Math.random()*400,r:Math.random()*2+0.5});
+for(let i=0;i<12;i++)builds.push({z:Math.random()*1000,c:["#FF6B6B","#4ECDC4","#A855F7","#F59E0B","#06B6D4"][i%5],h:120+Math.random()*100,side:i%2==0});
+function laneX(lane,depth){let cx=innerWidth/2;let spread=(1-depth)*innerWidth*.38;let base=[-1,0,1][lane];return cx+base*spread}
+function proj(y){return y/innerHeight}
+let lanes=()=>[0,1,2];
 function mv(d){if(!play)return;lane=Math.max(0,Math.min(2,lane+d))}
-function jp(){if(!play||jump)return;jump=true;jv=-15}
+function jp(){if(!play||jump)return;jump=true;jv=-18}
 function sl(){if(!play)return;slide=true;timer=28}
 addEventListener('keydown',e=>{if(e.key=='ArrowLeft')mv(-1);if(e.key=='ArrowRight')mv(1);if(e.key==' '||e.key=='ArrowUp'){e.preventDefault();jp()}if(e.key=='ArrowDown')sl()});
 let tx=0,ty=0;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});cv.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy)){if(dx>30)mv(1);else if(dx<-30)mv(-1)}else{if(dy<-30)jp();else if(dy>30)sl()}});
-function newQ(){cur=Q[Math.floor(Math.random()*Q.length)];document.getElementById('qt').textContent="🌌 "+cur.q;document.getElementById('q').style.display='block';gy=-120}
-setInterval(()=>{if(!play)return;if(Math.random()<.5){let l=Math.floor(Math.random()*3);if(Math.random()<.5)cns.push({lane:l,y:-30});else obs.push({lane:l,y:-40})}},700);
+function newQ(){cur=Q[Math.floor(Math.random()*Q.length)];document.getElementById('qt').textContent="🌌 "+cur.q;document.getElementById('q').style.display='block';gy=0}
+setInterval(()=>{if(!play)return;if(Math.random()<.5){let l=Math.floor(Math.random()*3);if(Math.random()<.5)cns.push({lane:l,z:1});else obs.push({lane:l,z:1})}},750);
 function st(){document.getElementById('s').style.display='none';play=true;newQ()}
 function draw(){let W=innerWidth,H=innerHeight;frame++;
-let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0F0C29');g.addColorStop(.5,'#302B63');g.addColorStop(1,'#1A0B2E');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-stars.forEach(s=>{let sx=((s.x-frame*.5)%(W+200))-100;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(sx,s.y,s.r,0,Math.PI*2);ctx.fill()});
-planets.forEach((p,i)=>{let px=((p.x-frame*2)%(W+400))-200;let py=H-380+Math.sin(frame*.01+i)*10;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(px,py,p.sz,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('🪐 '+p.name,px,py+p.sz+16)});
-ctx.fillStyle='#1E1B4B';ctx.fillRect(0,H-290,W,190);
-ctx.fillStyle='#312E81';ctx.fillRect(0,H-290,W,6);
-ctx.fillStyle='#7C3AED';ctx.fillRect(0,H-110,W,110);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(0,H-110,W,6);
-ctx.strokeStyle='rgba(255,255,255,.6)';ctx.setLineDash([25,18]);for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(W*.1+(W*.8/3)*i,H-100);ctx.lineTo(W*.1+(W*.8/3)*i,H);ctx.stroke()}ctx.setLineDash([]);
-if(!play){ctx.font='80px Arial';ctx.textAlign='center';ctx.fillText('🐱‍🚀',W/2,H-170+Math.sin(frame*.08)*10);requestAnimationFrame(draw);return}
-if(jump){py+=jv;jv+=.8;if(py>=0){py=0;jump=false}}
+let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0F0C29');g.addColorStop(.5,'#2E1A5E');g.addColorStop(1,'#1A0B2E');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+stars.forEach(s=>{let sx=((s.x-frame*.4)%(W+200))-100;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(sx,s.y,s.r,0,Math.PI*2);ctx.fill()});
+let horizon=H*.38;
+// 3D BUILDINGS - LEFT & RIGHT with depth
+for(let i=0;i<10;i++){let z=((i*110+frame*3)%1100)/1100;let scale=1-z;let bh=(120+ (i%4)*40)*scale+20;let bw=90*scale+20;let y=horizon+ (H-horizon)*(1-scale)*.35;
+if(i%2==0){let x=W*.08 - scale*40;ctx.fillStyle=["#FF6B6B","#A855F7","#06B6D4"][i%3];ctx.fillRect(x,y-bh,bw,bh);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x+bw,y-bh,14*scale+4,bh);ctx.fillStyle='#FDE68A';for(let wy=0;wy<4;wy++)for(let wx=0;wx<3;wx++)if((frame+wy*3+wx+i)%40<25)ctx.fillRect(x+8+wx*22*scale,y-bh+14+wy*22*scale,12*scale+4,10*scale+4);}
+else{let x=W*.92 - bw + scale*40;ctx.fillStyle=["#F59E0B","#EC4899","#4ECDC4"][i%3];ctx.fillRect(x,y-bh,bw,bh);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x-14*scale-4,y-bh,14*scale+4,bh);ctx.fillStyle='#fff';for(let wy=0;wy<4;wy++)for(let wx=0;wx<3;wx++)if((frame+wy*2+wx+i)%40<25)ctx.fillRect(x+8+wx*22*scale,y-bh+14+wy*22*scale,12*scale+4,10*scale+4);}}
+// 3D ROAD - trapezoid perspective
+ctx.fillStyle='#2D1B4E';ctx.beginPath();ctx.moveTo(W*.5-40,horizon);ctx.lineTo(W*.5+40,horizon);ctx.lineTo(W*.95,H);ctx.lineTo(W*.05,H);ctx.closePath();ctx.fill();
+ctx.fillStyle='#7C3AED';ctx.beginPath();ctx.moveTo(W*.5-40,horizon);ctx.lineTo(W*.5+40,horizon);ctx.lineTo(W*.9,H);ctx.lineTo(W*.1,H);ctx.closePath();ctx.fill();
+// lane lines with perspective
+ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=3;for(let l=-1;l<=1;l++){ctx.beginPath();ctx.moveTo(W*.5+l*12,horizon);ctx.lineTo(W*.5+l*W*.38,H);ctx.stroke()}
+// moving dashes for speed
+for(let i=0;i<6;i++){let d=((i/6+frame*.02)%1);let y=horizon+(H-horizon)*d;let x1=W*.5-12*(1-d)-60*d;let x2=W*.5+12*(1-d)+60*d;ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(W*.5-2,y,4,14+d*20)}
+if(!play){let px=W/2,py=H-280;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(px,H-120,90,18,0,0,Math.PI*2);ctx.fill();ctx.font='110px Arial';ctx.textAlign='center';ctx.fillText('🐱‍🚀',px,py+80+Math.sin(frame*.08)*8);ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.fillText('Hi! I am TABBY! Like Talking Tom, but in GALAXY! ✨',px,H-90);requestAnimationFrame(draw);return}
+if(jump){py+=jv;jv+=.9;if(py>=0){py=0;jump=false}}
 if(slide){timer--;if(timer<=0)slide=false}
-if(cur){gy+=5;if(gy>H){gy=-120;cur=null;document.getElementById('q').style.display='none'}}
-for(let i=cns.length-1;i>=0;i--){let c=cns[i];c.y+=5;if(c.y>H){cns.splice(i,1);continue}let yy=H-170+py;if(Math.abs(c.y-yy)<45&&c.lane==lane){coins++;score+=10;document.getElementById('co').textContent=coins;document.getElementById('sc').textContent=score;cns.splice(i,1)}}
-for(let i=obs.length-1;i>=0;i--){let o=obs[i];o.y+=5;if(o.y>H){obs.splice(i,1);continue}let yy=H-170+py;if(Math.abs(o.y-yy)<55&&o.lane==lane&&py>-40){lives--;document.getElementById('lv').textContent=lives;obs.splice(i,1);if(lives<=0){alert("Game Over! Score: "+score);location.reload()}}}
-if(cur&&gy>0&&gy<H){cur.o.forEach((ans,idx)=>{let x=lanes()[idx];ctx.fillStyle=idx==cur.a?'#10B981':'#7C3AED';ctx.fillRect(x-72,gy,144,64);ctx.strokeStyle='#FDE68A';ctx.lineWidth=3;ctx.strokeRect(x-72,gy,144,64);ctx.fillStyle='#fff';ctx.font='bold 17px Arial';ctx.textAlign='center';ctx.fillText(ans,x,gy+40)});let yy=H-170+py;if(Math.abs(gy+32-yy)<60){if(lane==cur.a){score+=100;document.getElementById('sc').textContent=score;alert("YES! Tabby caught it! +100 🌟")}else{lives--;document.getElementById('lv').textContent=lives;alert("Oops! Wrong!")}gy=-999;cur=null;document.getElementById('q').style.display='none';setTimeout(newQ,1000)}}
-cns.forEach(c=>{ctx.fillStyle='#FDE68A';ctx.beginPath();ctx.arc(lanes()[c.lane],c.y,15,0,Math.PI*2);ctx.fill();ctx.font='14px Arial';ctx.textAlign='center';ctx.fillText('⭐',lanes()[c.lane],c.y+5)});
-obs.forEach(o=>{ctx.fillStyle='#374151';ctx.beginPath();ctx.arc(lanes()[o.lane],o.y+20,26,0,Math.PI*2);ctx.fill();ctx.font='26px Arial';ctx.textAlign='center';ctx.fillText('☄️',lanes()[o.lane],o.y+30)});
-let px=lanes()[lane],py2=H-170+py;if(slide)py2+=20;
-ctx.font=(slide?44:70)+'px Arial';ctx.textAlign='center';ctx.fillText('🐱‍🚀',px,py2+50+Math.sin(frame*.3)*5);
+if(cur){gy+=.008;if(gy>1){gy=0;cur=null;document.getElementById('q').style.display='none'}}
+// coins & obstacles with 3D scale
+for(let i=cns.length-1;i>=0;i--){let c=cns[i];c.z-=.008;if(c.z<0){cns.splice(i,1);continue}let scale=1-c.z;let y=horizon+(H-170-horizon)*scale;let x=laneX(c.lane,c.z);let sz=10+scale*18;if(Math.abs(y-(H-200+py))<50*scale+30&&c.lane==lane&&scale>.75){coins++;score+=10;document.getElementById('co').textContent=coins;document.getElementById('sc').textContent=score;cns.splice(i,1);continue}ctx.font=(20+scale*20)+'px Arial';ctx.textAlign='center';ctx.fillText('⭐',x,y)}
+for(let i=obs.length-1;i>=0;i--){let o=obs[i];o.z-=.008;if(o.z<0){obs.splice(i,1);continue}let scale=1-o.z;let y=horizon+(H-170-horizon)*scale;let x=laneX(o.lane,o.z);if(Math.abs(y-(H-200+py))<50&&o.lane==lane&&scale>.75&&py>-40){lives--;document.getElementById('lv').textContent=lives;obs.splice(i,1);if(lives<=0){alert("Game Over! Score: "+score);location.reload()}continue}ctx.font=(20+scale*26)+'px Arial';ctx.textAlign='center';ctx.fillText('☄️',x,y)}
+if(cur&&gy>0&&gy<1){let scale=gy;let y=horizon+(H-240-horizon)*scale;cur.o.forEach((ans,idx)=>{let x=laneX(idx,1-scale);let w=90+scale*60;ctx.fillStyle=idx==cur.a?'#10B981':'#6D28D9';ctx.fillRect(x-w/2,y,w,44+scale*20);ctx.strokeStyle='#FDE68A';ctx.lineWidth=3;ctx.strokeRect(x-w/2,y,w,44+scale*20);ctx.fillStyle='#fff';ctx.font='bold '+(12+scale*8)+'px Arial';ctx.textAlign='center';ctx.fillText(ans,x,y+28+scale*10)});if(scale>.78){if(lane==cur.a){score+=100;document.getElementById('sc').textContent=score;alert("YES! 3D Tabby caught it! +100 🌟")}else{lives--;document.getElementById('lv').textContent=lives;alert("Oops! Wrong!")}gy=0;cur=null;document.getElementById('q').style.display='none';setTimeout(newQ,1000)}}
+// 3D TABBY - BIG like Talking Tom
+let px=laneX(lane,0),py2=H-190+py;let bob=Math.sin(frame*.25)*6;
+ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(px,H-110,80,16,0,0,Math.PI*2);ctx.fill();
+ctx.font=(slide?80:130)+'px Arial';ctx.textAlign='center';ctx.fillText(slide?'🐱‍🚀':'🐱‍🚀',px,py2+90+bob);
+if(jump){ctx.font='bold 18px Arial';ctx.fillStyle='#FDE68A';ctx.fillText('MEOW! I CAN FLY! 🚀',px,py2-20)}
 requestAnimationFrame(draw)}draw();
 </script></body></html>
